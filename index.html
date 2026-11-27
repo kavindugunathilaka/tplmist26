@@ -227,6 +227,15 @@ section{padding:72px 0 8px}
 .chips span{background:var(--s3);border-radius:999px;padding:4px 10px;font-size:.82rem;white-space:nowrap}
 .chips span em{font-style:normal;color:var(--tea);font-weight:700;margin-left:4px}
 @media(max-width:900px){.meal-grid{grid-template-columns:1fr}}
+.platters{margin-top:36px}
+.platters h3{font-size:1.4rem;margin-bottom:4px}.platters>p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.pl-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-auto-rows:210px;gap:12px}
+.pl-grid button{position:relative;border:0;padding:0;border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;background:var(--s3)}
+.pl-grid button:first-child{grid-row:span 2}
+.pl-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.pl-grid button:hover img{transform:scale(1.04)}
+.pl-grid span{position:absolute;left:10px;bottom:10px;background:rgba(15,26,28,.78);color:var(--text);font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px}
+@media(max-width:700px){.pl-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pl-grid span{font-size:.72rem;left:8px;bottom:8px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:600px){.tl-item{grid-template-columns:22px minmax(0,1fr)}.tl-time{grid-column:2;order:-1;padding:0}.tl-mark{grid-row:1/3}}
 
 /* ---------- places ---------- */
@@ -477,6 +486,11 @@ footer b{color:var(--text)}
       <p>What we eat and where, day by day. Meals marked to arrange are still open.</p>
     </div>
     <div class="meal-grid" id="mealGrid"></div>
+    <div class="platters">
+      <h3>Platters at the villa</h3>
+      <p>Fruit and snack platters for the evenings by the pool and around the BBQ. Ideas for now, not the final menu.</p>
+      <div class="pl-grid" id="plGrid"></div>
+    </div>
   </div>
 </section>
 
@@ -972,6 +986,9 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
 
 /* ===================== crew + notes ===================== */
 $("#people").innerHTML = TRIP.participants.map(([n,c])=>`<div class="person"><span class="avatar">${n[0]}</span>${n}${c>1?` <small>${c} people</small>`:""}</div>`).join("");
+{const PL=[["images/food/platter-1.jpg","Big fruit platter with a cream dip"],["images/food/platter-2.jpg","Fruit board with dips"],["images/food/platter-3.jpg","Sliced fruit trays"],["images/food/platter-4.jpg","Snack board: chips, pretzels, dips and nuts"],["images/food/platter-5.jpg","Popcorn, chips and pretzels"]];
+  const g=$("#plGrid"); g.innerHTML=PL.map(([src,cap])=>`<button type="button" data-src="${src}" data-cap="${cap}"><img src="${src}" alt="${cap}" loading="lazy" decoding="async"><span>${cap}</span></button>`).join("");
+  g.onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#lbImg").src=b.dataset.src;$("#lbImg").alt=b.dataset.cap;$("#lbCap").textContent=b.dataset.cap;$("#lb").classList.add("open")};}
 $("#mealGrid").innerHTML = TRIP.meals.map(d=>`<div class="meal-day panel"><h4>${d.day}<small>${d.date}</small></h4>
   ${d.items.map(m=>`<div class="meal${m.todo?" todo":""}"><span class="k">${m.meal}</span><b>${m.what}</b>${m.note?`<p>${m.note}</p>`:""}
   ${m.buy?`<div class="chips">${m.buy.map(([n,q])=>`<span>${n}<em>× ${q}</em></span>`).join("")}</div>`:""}</div>`).join("")}</div>`).join("");
