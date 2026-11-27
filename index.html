@@ -289,6 +289,11 @@ section{padding:72px 0 8px}
 /* ---------- stay ---------- */
 .hotels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:860px){.hotels{grid-template-columns:1fr}}
+.reel{display:flex;flex-direction:column;gap:12px;padding:16px;align-self:start}
+.reel-frame{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;background:var(--s3)}
+.reel-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel h3{font-size:1.05rem}.reel p{color:var(--muted);font-size:.9rem}
+.reel a{color:var(--ember);font-weight:600;font-size:.9rem}
 .hotel{position:relative;overflow:hidden;transition:border-color .25s}
 .hotel.sel{border-color:var(--tea)}
 .hotel .slider{height:260px}
@@ -897,7 +902,12 @@ $("#hotels").innerHTML = TRIP.stays.map(s=>`
       <ul>${s.perks.map(p=>`<li>${p}</li>`).join("")}</ul>
       <div class="links"><a href="${s.url}" target="_blank" rel="noopener">${/facebook\.com/.test(s.url)?"Facebook page":"Visit website"}</a><span>${s.contact}</span></div>
       ${s.sample?`<p class="note-sample">The Rs. ${s.total.toLocaleString("en-LK")} total is an estimate until Dream Cottage sends a quote.</p>`:""}
-    </div></article>`).join("");
+    </div></article>`).join("") + `
+  <figure class="reel panel">
+    <figcaption><h3>A look around The Rusty Villa</h3><p>Short reel of the villa, the cabanas and the views.</p></figcaption>
+    <div class="reel-frame"><iframe src="https://www.youtube-nocookie.com/embed/SApGQ5WScHA?rel=0&playsinline=1" title="The Rusty Villa reel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <a href="https://www.youtube.com/shorts/SApGQ5WScHA" target="_blank" rel="noopener">Watch on YouTube</a>
+  </figure>`;
 (function(){
   const box=$("#ourRide .ride-media"); if(!box) return;
   box.innerHTML=slider({id:"bus",name:"Our Toyota Coaster",photos:["images/bus/bus-1.jpg","images/bus/bus-2.jpg","images/bus/bus-3.jpg","images/bus/bus-4.jpg"],credit:""});
