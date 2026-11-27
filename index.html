@@ -501,7 +501,7 @@ footer b{color:var(--text)}
   <div class="wrap">
     <div class="head">
       <h2>Where we'll stay</h2>
-      <p>A budget option by Gregory Lake and a higher-rate cottage stay near Moon Plains. Accommodation is not part of the trip budget.</p>
+      <p>We are staying at The Rusty Villa in Kottagala, near Hatton. Accommodation is not part of the trip budget.</p>
     </div>
     <div class="hotels" id="hotels"></div>
   </div>
@@ -559,7 +559,7 @@ const TRIP = {
     {id:"gampola",name:"Gampola",       lat:7.1635, lng:80.5702, type:"pickup", day:1, time:"~11:50 am",desc:"Through Gampola / Pussellawa.", planned:null, spent:null, did:"", photos:[]},
     {id:"ramboda",name:"Ramboda Falls", lat:7.0565, lng:80.6938, type:"place",  day:1, time:"~12:10 pm",desc:"Ramboda Falls on the route up.", planned:null, spent:null, did:"", photos:[]},
     {id:"teaf",   name:"Tea factory",   lat:7.0241, lng:80.7194, type:"place",  day:1, time:"~11:45 am",desc:"Tea factory photo stop on the Ramboda road (Bluefield or Labookellie, to confirm).", planned:null, spent:null, did:"", photos:[]},
-    {id:"nuwara", name:"Nuwara Eliya",  lat:6.9607, lng:80.7693, type:"stay",   day:1, time:"~12:30 – 1:00 pm", desc:"Check in at our stay (location to confirm). BBQ night with music from 6:30 pm.", planned:null, spent:null, did:"", photos:[]},
+    {id:"nuwara", name:"The Rusty Villa", lat:6.9130, lng:80.5958, type:"stay",   day:1, time:"~1:30 – 2:00 pm", desc:"Our stay in Kottagala, near Hatton: 9 bedrooms, pool and billiards. BBQ night with music from 6:30 pm.", planned:null, spent:null, did:"", photos:[]},
     {id:"horton", name:"Horton Plains", lat:6.8020, lng:80.8060, type:"place",  day:2, time:"11:00 am – 4:00 pm", desc:"Trek: World's End and Baker's Falls loop, about 9 km. No polythene allowed.", planned:null, spent:null, did:"", photos:[], side:true},
     {id:"nzfarm", name:"New Zealand Farm", lat:6.8685, lng:80.7976, type:"place", day:2, time:"~4:30 pm", desc:"Ambewela New Zealand Farm on the way back from Horton Plains.", planned:null, spent:null, did:"", photos:[], side:true},
     {id:"kandeela",name:"Kande Ela",    lat:6.9167, lng:80.7900, type:"place",  day:2, time:"~9:00 am", desc:"Kande Ela Reservoir: pine forest and lake views on the way to Horton Plains.", planned:null, spent:null, did:"", photos:[], side:true},
@@ -581,8 +581,8 @@ const TRIP = {
       ["~9:30 am","Kegalle","Pickup · breakfast on the bus: P&S cheese sandwiches, egg cutlets and Milo","kegalle"],
       ["~10:00 am","Mawanella","","mawa"],
       ["~11:45 am","Tea factory","Photo location","teaf",1],
-      ["~12:30 – 1:00 pm","Arrive at Nuwara Eliya","Check in · ⏳ stay location to confirm","nuwara"],
-      ["5:00 – 6:15 pm","Optional: Gregory Lake","Park, cycling, boat ride or photography, for anyone who wants it","gregory"],
+      ["~1:30 – 2:00 pm","Arrive at The Rusty Villa","Check in · Kottagala, near Hatton","nuwara"],
+      ["5:00 – 6:15 pm","Optional: Gregory Lake","⏳ About an hour from the villa now, to confirm","gregory"],
       ["6:30 pm","BBQ night","BBQ with music","bbq",1]]},
     {label:"Day 2", date:"Sat 12 Dec", items:[
       ["8:00 am","Leave for Horton Plains","⏳ Breakfast: need to find a food provider",""],
@@ -596,14 +596,14 @@ const TRIP = {
       ["Early morning","Breakfast","",""],
       ["~7:30 – 10:30 am","Bomburu Ella","About 3 hours","bomburu",1],
       ["~11:00 am","Shopping in Nuwara Eliya","","shop"],
-      ["1:00 pm","Leave Nuwara Eliya","Check-out and depart for Colombo","nuwara"],
+      ["1:00 pm","Leave for Colombo","Check-out at The Rusty Villa","nuwara"],
       ["~2:30 pm","Lunch stop on the way","",""],
       ["Evening","Kegalle drop-off, then home","Maharagama / Boralesgamuwa","boral"]]}
   ],
   meals: [
     {day:"Day 1", date:"Fri 11 Dec", items:[
       {meal:"Breakfast", what:"P&S, eaten on the bus", note:"Bought from P&S in the morning before we set off", buy:[["Cheese sandwich",22],["Egg cutlet",22],["Milo",22]]},
-      {meal:"Lunch", what:"To arrange", note:"We reach Nuwara Eliya around 12:30 to 1 pm", todo:true},
+      {meal:"Lunch", what:"To arrange", note:"We reach the villa around 1:30 to 2 pm", todo:true},
       {meal:"Dinner", what:"BBQ night", note:"BBQ with music from 6:30 pm"}]},
     {day:"Day 2", date:"Sat 12 Dec", items:[
       {meal:"Breakfast", what:"To arrange", note:"Need a food provider before we leave at 8 am", todo:true},
@@ -620,22 +620,13 @@ const TRIP = {
     {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing", planned:22500, actual:null, color:"#8fbf7a"}
   ],
   stays: [
-    {id:"std", name:"National Holiday Resort", tier:"Budget option", total:60000,
-     rate:"Rs. 30,000", per:"per night for the group",
-     where:"Upper Lake Road, on the shore of Lake Gregory",
-     mix:"1 cottage for 6 + 2 rooms",
-     perks:["Cottage for 6: Rs. 11,000 / night","2 rooms at Rs. 9,500 / night each","Restaurant, parking, hot water and linen","Walking distance to Gregory Lake","Full-board packages available if we want meals included"],
-     url:"https://nationalholidayresorts.lk/holiday-resort-single/nuwara-eliya", contact:"052 222 2943",
-     photos:["images/nhr-1.jpg","images/nhr-2.jpg","images/nhr-3.jpg","images/nhr-4.jpg","images/nhr-5.jpg","images/nhr-6.jpg","images/nhr-7.jpg","images/nhr-8.jpg","images/nhr-9.jpg","images/nhr-10.jpg"], credit:"Photos: nationalholidayresorts.lk",
-     sample:false},
-    {id:"prm", name:"Dream Cottage Nuwara Eliya", tier:"Higher-rate option", total:165000,
-     rate:"Quote pending", per:"rates not listed online",
-     where:"Denipitiyawatta, Moon Plains, Nuwara Eliya",
-     mix:"2 cottages with attics + 3 triple rooms",
-     perks:["New, modern cottages","Balconies over misty hills, pine forest and tea","Near Moon Plains viewpoint","Popular for photo shoots, good for our group photos"],
-     url:"https://dreamcottagenuwaraeliya.lk/", contact:"071 632 9025 · WhatsApp 076 046 1333",
-     photos:["images/dream-1.jpg","images/dream-2.jpg","images/dream-3.jpg","images/dream-4.jpg","images/dream-5.jpg","images/dream-6.jpg","images/dream-7.jpg","images/dream-8.jpg","images/dream-9.jpg","images/dream-10.jpg"],
-     credit:"Photos: dreamcottagenuwaraeliya.lk", sample:true}
+    {id:"rusty", name:"The Rusty Villa", tier:"Our stay", total:null,
+     rate:"Quote pending", per:"for the whole villa, 2 nights",
+     where:"Kottagala, on the Hatton to Nuwara Eliya road, about 33 km from Gregory Lake",
+     mix:"9 bedrooms, sleeps up to 28",
+     perks:["Outdoor pool with A-frame cabanas and mountain views","Billiards and a bar on site","Meals cooked at the villa","Misty tea-country views in the morning","Free parking for the Coaster"],
+     url:"https://www.facebook.com/p/The-Rusty-Villa-100063805055793/", contact:"071 051 6667",
+     photos:[], credit:"", sample:false}
   ],
   participants: [["Gayan (family)",3],["Teeshan",1],["Randula",1],["Kavindu",1],["Vishwa",1],["Vidusha",1],["Shehan",1],["Dinuwara",1],["Viduranga",1],["Ryan + 1",2],["Chandeepa",1],["Anu",1]],
   backupPlans: [
@@ -644,7 +635,8 @@ const TRIP = {
     {project:"Project 3", backup:"", contact:"", status:"pending", notes:""}
   ],
   notes: [
-    ["⏳","Still to arrange","Day 2 breakfast provider · Day 2 lunch option on the way · Saturday dinner (Mariners' or a provider with a big menu) · stay location in Nuwara Eliya · which tea factory."],
+    ["⏳","Still to arrange","Day 2 breakfast provider · Day 2 lunch option on the way · Saturday dinner (Mariners' or a provider with a big menu) · which tea factory · Day 2 and Day 3 times from the new stay."],
+    ["🏡","Where we stay","The Rusty Villa in Kottagala, near Hatton. It is about an hour from Nuwara Eliya, so Horton Plains, Gregory Lake and shopping are further away than before."],
     ["🧥","Pack warm","December nights are about 10–15°C, cold, wet and misty. Bring jackets and rain gear."],
     ["🚫","No polythene","Polythene is not allowed inside Horton Plains. Bags are checked at the entrance."],
     ["🚐","Transport","Day 1 is 211 km and uses the Outer Circular Expressway (tolls). Confirm the full-trip quote with the operator."]
@@ -732,7 +724,7 @@ roadSide.style.opacity=0;
 TRIP.stops.forEach(s=>{
   const g = el("g",{class:`node ${s.type}`,transform:`translate(${s.x},${s.y})`,tabindex:0,role:"button","aria-label":s.name});
   el("circle",{class:"ring",r:6},g); el("circle",{class:"dot",r:6},g);
-  if(s.label!==false){const right = s.x<600 || s.id==="bomburu"; const t=el("text",{x:right?12:-12,y:s.id==="gampola"||s.id==="boral"?18:s.id==="hemma"?-8:s.id==="nuwara"?-6:4,"text-anchor":right?"start":"end"},g);t.textContent=s.name}
+  if(s.label!==false){const right = (s.x<600 && s.id!=="nuwara") || s.id==="bomburu"; const t=el("text",{x:right?12:-12,y:s.id==="gampola"||s.id==="boral"?18:s.id==="hemma"?-8:s.id==="nuwara"?4:4,"text-anchor":right?"start":"end"},g);t.textContent=s.name}
   const open=()=>{pause();showStop(s)};
   g.addEventListener("click",open); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}); s.g=g;
 });
@@ -869,9 +861,9 @@ $("#hotels").innerHTML = TRIP.stays.map(s=>`
     <div class="hb"><h3>${s.name}</h3>
       <div class="price">${s.rate} <small>${s.per}</small></div>
       <p class="where">${s.where}. ${s.mix}.</p>
-      <p class="tot">2 nights for the group: <b>${rs(s.total)}</b>, or ${rs(s.total/TRIP.people)} each</p>
+      ${s.total?`<p class="tot">2 nights for the group: <b>${rs(s.total)}</b>, or ${rs(s.total/TRIP.people)} each</p>`:""}
       <ul>${s.perks.map(p=>`<li>${p}</li>`).join("")}</ul>
-      <div class="links"><a href="${s.url}" target="_blank" rel="noopener">Visit website</a><span>${s.contact}</span></div>
+      <div class="links"><a href="${s.url}" target="_blank" rel="noopener">${/facebook\.com/.test(s.url)?"Facebook page":"Visit website"}</a><span>${s.contact}</span></div>
       ${s.sample?`<p class="note-sample">The Rs. ${s.total.toLocaleString("en-LK")} total is an estimate until Dream Cottage sends a quote.</p>`:""}
     </div></article>`).join("");
 (function(){
