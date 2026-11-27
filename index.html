@@ -501,7 +501,7 @@ footer b{color:var(--text)}
   <div class="wrap">
     <div class="head">
       <h2>Where we'll stay</h2>
-      <p>We are staying at The Rusty Villa in Kottagala, near Hatton. Accommodation is not part of the trip budget.</p>
+      <p>We are staying at The Rusty Villa in Kottagala, near Hatton. Booked, with a Rs. 50,000 advance paid. Accommodation is not part of the trip budget.</p>
     </div>
     <div class="hotels" id="hotels"></div>
   </div>
@@ -559,7 +559,7 @@ const TRIP = {
     {id:"gampola",name:"Gampola",       lat:7.1635, lng:80.5702, type:"pickup", day:1, time:"~11:50 am",desc:"Through Gampola / Pussellawa.", planned:null, spent:null, did:"", photos:[]},
     {id:"ramboda",name:"Ramboda Falls", lat:7.0565, lng:80.6938, type:"place",  day:1, time:"~12:10 pm",desc:"Ramboda Falls on the route up.", planned:null, spent:null, did:"", photos:[]},
     {id:"teaf",   name:"Tea factory",   lat:7.0241, lng:80.7194, type:"place",  day:1, time:"~11:45 am",desc:"Tea factory photo stop on the Ramboda road (Bluefield or Labookellie, to confirm).", planned:null, spent:null, did:"", photos:[]},
-    {id:"nuwara", name:"The Rusty Villa", lat:6.9130, lng:80.5958, type:"stay",   day:1, time:"~1:30 – 2:00 pm", desc:"Our stay in Kottagala, near Hatton: 9 bedrooms, pool and billiards. BBQ night with music from 6:30 pm.", planned:null, spent:null, did:"", photos:[]},
+    {id:"nuwara", name:"The Rusty Villa", lat:6.9130, lng:80.5958, type:"stay",   day:1, time:"~1:30 – 2:00 pm", desc:"Our stay in Kottagala, near Hatton: 9 bedrooms, pool and billiards. Booked with a Rs. 50,000 advance. BBQ night with music from 6:30 pm.", planned:null, spent:null, did:"", photos:["images/rusty-1.jpg","images/rusty-2.jpg","images/rusty-3.jpg","images/rusty-4.jpg","images/rusty-5.jpg","images/rusty-6.jpg","images/rusty-7.jpg","images/rusty-8.jpg","images/rusty-9.jpg","images/rusty-10.jpg","images/rusty-11.jpg"]},
     {id:"horton", name:"Horton Plains", lat:6.8020, lng:80.8060, type:"place",  day:2, time:"11:00 am – 4:00 pm", desc:"Trek: World's End and Baker's Falls loop, about 9 km. No polythene allowed.", planned:null, spent:null, did:"", photos:[], side:true},
     {id:"nzfarm", name:"New Zealand Farm", lat:6.8685, lng:80.7976, type:"place", day:2, time:"~4:30 pm", desc:"Ambewela New Zealand Farm on the way back from Horton Plains.", planned:null, spent:null, did:"", photos:[], side:true},
     {id:"kandeela",name:"Kande Ela",    lat:6.9167, lng:80.7900, type:"place",  day:2, time:"~9:00 am", desc:"Kande Ela Reservoir: pine forest and lake views on the way to Horton Plains.", planned:null, spent:null, did:"", photos:[], side:true},
@@ -620,13 +620,13 @@ const TRIP = {
     {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing", planned:22500, actual:null, color:"#8fbf7a"}
   ],
   stays: [
-    {id:"rusty", name:"The Rusty Villa", tier:"Our stay", total:null,
-     rate:"Quote pending", per:"for the whole villa, 2 nights",
+    {id:"rusty", name:"The Rusty Villa", tier:"Booked", total:null,
+     rate:"Rs. 50,000", per:"advance paid · balance to confirm",
      where:"Kottagala, on the Hatton to Nuwara Eliya road, about 33 km from Gregory Lake",
      mix:"9 bedrooms, sleeps up to 28",
      perks:["Outdoor pool with A-frame cabanas and mountain views","Billiards and a bar on site","Meals cooked at the villa","Misty tea-country views in the morning","Free parking for the Coaster"],
      url:"https://www.facebook.com/p/The-Rusty-Villa-100063805055793/", contact:"071 051 6667",
-     photos:[], credit:"", sample:false}
+     photos:["images/rusty-1.jpg","images/rusty-2.jpg","images/rusty-3.jpg","images/rusty-4.jpg","images/rusty-5.jpg","images/rusty-6.jpg","images/rusty-7.jpg","images/rusty-8.jpg","images/rusty-9.jpg","images/rusty-10.jpg","images/rusty-11.jpg"], credit:"Photos: The Rusty Villa", sample:false}
   ],
   participants: [["Gayan (family)",3],["Teeshan",1],["Randula",1],["Kavindu",1],["Vishwa",1],["Vidusha",1],["Shehan",1],["Dinuwara",1],["Viduranga",1],["Ryan + 1",2],["Chandeepa",1],["Anu",1]],
   backupPlans: [
@@ -636,7 +636,7 @@ const TRIP = {
   ],
   notes: [
     ["⏳","Still to arrange","Day 2 breakfast provider · Day 2 lunch option on the way · Saturday dinner (Mariners' or a provider with a big menu) · which tea factory · Day 2 and Day 3 times from the new stay."],
-    ["🏡","Where we stay","The Rusty Villa in Kottagala, near Hatton. It is about an hour from Nuwara Eliya, so Horton Plains, Gregory Lake and shopping are further away than before."],
+    ["🏡","Where we stay","The Rusty Villa in Kottagala, near Hatton, booked with a Rs. 50,000 advance. It is about an hour from Nuwara Eliya, so Horton Plains, Gregory Lake and shopping are further away than before."],
     ["🧥","Pack warm","December nights are about 10–15°C, cold, wet and misty. Bring jackets and rain gear."],
     ["🚫","No polythene","Polythene is not allowed inside Horton Plains. Bags are checked at the entrance."],
     ["🚐","Transport","Day 1 is 211 km and uses the Outer Circular Expressway (tolls). Confirm the full-trip quote with the operator."]
@@ -648,7 +648,7 @@ const TRIP = {
   const extra = window.PLACE_PHOTOS || {};
   [...TRIP.stops, ...TRIP.extraPlaces].forEach(p=>{
     const own = p.photos.map(src=>({src, credit:""}));            // our own trip photos first
-    const all = own.concat(extra[p.id] || []);
+    const all = own.concat(p.type==="stay" ? [] : (extra[p.id] || []));
     p.photos = all.map(x=>x.src); p.credits = all.map(x=>x.credit||"");
   });
 })();
