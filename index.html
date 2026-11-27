@@ -416,11 +416,11 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
       </div>
       <div class="pass-grid">
         <div><small>Departs</small><b>6:30 am</b></div>
-        <div><small>Travellers</small><b>15</b></div>
+        <div><small>Travellers</small><b>21</b></div>
         <div><small>Vehicle</small><b>Coaster</b></div>
         <div><small>Distance</small><b>211 km</b></div>
-        <div><small>Total</small><b id="heroTotal">Rs. 230,000</b></div>
-        <div><small>Per head</small><b id="heroPerHead">Rs. 15,333</b></div>
+        <div><small>Total</small><b id="heroTotal">Rs. 278,000</b></div>
+        <div><small>Per head</small><b id="heroPerHead">Rs. 13,238</b></div>
       </div>
       <div class="pass-stops"><small>Pickups</small><ol id="passStops"></ol></div>
       <div class="perf" aria-hidden="true"></div>
@@ -439,7 +439,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
     <div class="reason"><b>Build real trust</b><span>No call replaces a shared road trip</span></div>
     <div class="reason"><b>Break the silos</b><span>Six hours in a bus beats six months of stand-ups</span></div>
     <div class="reason"><b>Celebrate the year</b><span>Mark what we built together</span></div>
-    <div class="reason"><b id="reasonPerHead">Rs. 15,333 a head</b><span>Good value for three days away</span></div>
+    <div class="reason"><b id="reasonPerHead">Rs. 13,238 a head</b><span>Good value for three days away</span></div>
   </div>
 </div>
 
@@ -474,7 +474,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
         <h3>Toyota Coaster</h3>
         <p>One minibus for all three days, with room for everyone, the bags and the BBQ supplies, from the first pickup to the last drop-off.</p>
         <div class="facts">
-          <div><small>Seats</small><b>All 15</b></div>
+          <div><small>Seats</small><b>All 21</b></div>
           <div><small>Day 1 drive</small><b>211 km</b></div>
           <div><small>Transport</small><b id="rideBudget">—</b></div>
         </div>
@@ -579,7 +579,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
   <div class="wrap">
     <div class="head">
       <h2>Who's coming</h2>
-      <p>Fifteen of us, staff and family, in one bus.</p>
+      <p>Twenty-one of us, staff and family, in one bus.</p>
     </div>
     <div class="people" id="people"></div>
     <div class="notes" id="notes"></div>
@@ -587,7 +587,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
 </section>
 </main>
 
-<footer><div class="wrap"><span><b>Into the Mist ’26</b>, Nuwara Eliya &amp; Horton Plains</span><span>11–13 December 2026</span></div></footer>
+<footer><div class="wrap"><span><b>Into the Mist ’26</b>, The Rusty Villa &amp; Horton Plains</span><span>11–13 December 2026</span></div></footer>
 
 <script src="images/places/credits.js"></script>
 <script>
@@ -599,7 +599,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
    ===================================================================== */
 const TRIP = {
   start: "2026-12-11T06:30:00+05:30",
-  people: 15,
+  people: 21,
   contributionPerHead: 3125,
   stops: [
     {id:"boral",  name:"Boralesgamuwa", lat:6.8410, lng:79.9017, type:"pickup", day:1, time:"6:30 am",  desc:"Departure and first pickup.", planned:null, spent:null, did:"", photos:[]},
@@ -668,10 +668,10 @@ const TRIP = {
       {meal:"Lunch", what:"Stop on the way home", note:"Around 2:30 pm"}]}
   ],
   budget: [ // planned totals (Rs.) — accommodation is not part of this budget
-    {key:"transport", label:"Transport", basis:"Vehicle hire, 3 days, shared by 15", planned:110000, actual:null, color:"#123a2e"},
-    {key:"food",      label:"Food", basis:"Meals for 3 days", planned:67500, actual:null, color:"#2f6b4f"},
-    {key:"bbq",       label:"BBQ night", basis:"Extra", planned:30000, actual:null, color:"#d9674e"},
-    {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing", planned:22500, actual:null, color:"#8fbf7a"}
+    {key:"transport", label:"Transport", basis:"Vehicle hire, 3 days, shared by 21", planned:110000, actual:null, color:"#123a2e"},
+    {key:"food",      label:"Food", basis:"Meals for 3 days, Rs. 4,500 a head", planned:94500, actual:null, color:"#2f6b4f"},
+    {key:"bbq",       label:"BBQ night", basis:"Rs. 2,000 a head", planned:42000, actual:null, color:"#d9674e"},
+    {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing, Rs. 1,500 a head", planned:31500, actual:null, color:"#8fbf7a"}
   ],
   stays: [
     {id:"rusty", name:"The Rusty Villa", tier:"Booked", total:null,
@@ -682,7 +682,7 @@ const TRIP = {
      url:"https://www.facebook.com/p/The-Rusty-Villa-100063805055793/", contact:"071 051 6667",
      photos:["images/rusty-1.jpg","images/rusty-2.jpg","images/rusty-3.jpg","images/rusty-4.jpg","images/rusty-5.jpg","images/rusty-6.jpg","images/rusty-7.jpg","images/rusty-8.jpg","images/rusty-9.jpg","images/rusty-10.jpg","images/rusty-11.jpg"], credit:"Photos: The Rusty Villa", sample:false}
   ],
-  participants: [["Gayan (family)",3],["Teeshan",1],["Randula",1],["Kavindu",1],["Vishwa",1],["Vidusha",1],["Shehan",1],["Dinuwara",1],["Viduranga",1],["Ryan + 1",2],["Chandeepa",1],["Anu",1]],
+  participants: [["Ryan + wife",2],["Gayan + wife + kid",3],["Vidusha + wife",2],["Helanka + wife",2],["Shyani + 1",2],["Shehan",1],["Kavindu",1],["Vishwa",1],["Anuradha",1],["Sudasi",1],["Randula",1],["Teeshan",1],["Viduranga",1],["Dinuwara",1],["Chandeepa",1]],
   backupPlans: [
     {project:"Project 1", backup:"", contact:"", status:"pending", notes:"Add handover notes — what needs attention while you're away."},
     {project:"Project 2", backup:"", contact:"", status:"pending", notes:""},
@@ -969,18 +969,21 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
   const totalBudget = TRIP.budget.reduce((a,b)=>a+b.planned,0);
   // one entry per participant group; amount = what they paid; label = display name
   const roster = [
+    {label:"Ryan",     badge:"+1", paid:false, amount:5000},
     {label:"Gayan",    badge:"+2", paid:true,  amount:5000},
-    {label:"Teeshan",  badge:"",   paid:true,  amount:5000},
-    {label:"Randula",  badge:"",   paid:false, amount:5000},
+    {label:"Vidusha",  badge:"+1", paid:true,  amount:5000},
+    {label:"Helanka",  badge:"+1", paid:false, amount:5000},
+    {label:"Shyani",   badge:"+1", paid:false, amount:5000},
+    {label:"Shehan",   badge:"",   paid:false, amount:5000},
     {label:"Kavindu",  badge:"",   paid:false, amount:5000},
     {label:"Vishwa",   badge:"",   paid:false, amount:5000},
-    {label:"Vidusha",  badge:"",   paid:true,  amount:5000},
-    {label:"Shehan",   badge:"",   paid:false, amount:5000},
-    {label:"Dinuwara", badge:"",   paid:false, amount:5000},
+    {label:"Anuradha", badge:"",   paid:false, amount:5000},
+    {label:"Sudasi",   badge:"",   paid:false, amount:5000},
+    {label:"Randula",  badge:"",   paid:false, amount:5000},
+    {label:"Teeshan",  badge:"",   paid:true,  amount:5000},
     {label:"Viduranga",badge:"",   paid:true,  amount:5000},
-    {label:"Ryan",     badge:"+1", paid:false, amount:5000},
+    {label:"Dinuwara", badge:"",   paid:false, amount:5000},
     {label:"Chandeepa",badge:"",   paid:false, amount:5000},
-    {label:"Anu",      badge:"",   paid:false, amount:5000},
   ];
   const totalCollected = roster.filter(r=>r.paid).reduce((a,r)=>a+r.amount,0);
   TRIP.collected = totalCollected;
