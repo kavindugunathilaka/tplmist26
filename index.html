@@ -417,10 +417,10 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
       </div>
       <div class="pass-grid">
         <div><small>Departs</small><b>6:30 am</b></div>
-        <div><small>Travellers</small><b>21</b></div>
+        <div><small>Travellers</small><b>19</b></div>
         <div><small>Vehicle</small><b>Coaster</b></div>
         <div><small>Distance</small><b>211 km</b></div>
-        <div><small>Total</small><b id="heroTotal">Rs. 243,000</b></div>
+        <div><small>Total</small><b id="heroTotal">Rs. 227,000</b></div>
         <div><small>Per head</small><b id="heroPerHead">Rs. 13,000</b></div>
       </div>
       <div class="pass-stops"><small>Pickups</small><ol id="passStops"></ol></div>
@@ -475,7 +475,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
         <h3>Toyota Coaster</h3>
         <p>One minibus for all three days, with room for everyone, the bags and the BBQ supplies, from the first pickup to the last drop-off.</p>
         <div class="facts">
-          <div><small>Seats</small><b style="color:var(--rose)">15 of 21</b></div>
+          <div><small>Seats</small><b style="color:var(--rose)">15 of 19</b></div>
           <div><small>Day 1 drive</small><b>211 km</b></div>
           <div><small>Transport</small><b id="rideBudget">—</b></div>
         </div>
@@ -580,7 +580,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
   <div class="wrap">
     <div class="head">
       <h2>Who's coming</h2>
-      <p>Twenty-one of us, staff and family. The Coaster takes 15, so we need one more vehicle.</p>
+      <p>Nineteen of us, staff and family. The Coaster takes 15, so 4 need another ride.</p>
     </div>
     <div class="people" id="people"></div>
     <div class="notes" id="notes"></div>
@@ -600,7 +600,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
    ===================================================================== */
 const TRIP = {
   start: "2026-12-11T06:30:00+05:30",
-  people: 21,
+  people: 19,
   paidOut: [["villa advance",50000],["bus advance",10000]], // paid from the collected cash
   busRiders: 15, // the Coaster seats 15; transport is split only between them
   contributionPerHead: 3125,
@@ -672,9 +672,9 @@ const TRIP = {
   ],
   budget: [ // planned totals (Rs.) — accommodation is not part of this budget
     {key:"transport", label:"Transport", basis:"Coaster hire, 3 days, split between the 15 on the bus", planned:75000, actual:null, color:"#123a2e"},
-    {key:"food",      label:"Food", basis:"Meals for 3 days, Rs. 4,500 a head", planned:94500, actual:null, color:"#2f6b4f"},
-    {key:"bbq",       label:"BBQ night", basis:"Rs. 2,000 a head", planned:42000, actual:null, color:"#d9674e"},
-    {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing, Rs. 1,500 a head", planned:31500, actual:null, color:"#8fbf7a"}
+    {key:"food",      label:"Food", basis:"Meals for 3 days, Rs. 4,500 a head", planned:85500, actual:null, color:"#2f6b4f"},
+    {key:"bbq",       label:"BBQ night", basis:"Rs. 2,000 a head", planned:38000, actual:null, color:"#d9674e"},
+    {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing, Rs. 1,500 a head", planned:28500, actual:null, color:"#8fbf7a"}
   ],
   stays: [
     {id:"rusty", name:"The Rusty Villa", tier:"Booked", total:null,
@@ -685,18 +685,18 @@ const TRIP = {
      url:"https://www.facebook.com/p/The-Rusty-Villa-100063805055793/", contact:"071 051 6667",
      photos:["images/rusty-1.jpg","images/rusty-2.jpg","images/rusty-3.jpg","images/rusty-4.jpg","images/rusty-5.jpg","images/rusty-6.jpg","images/rusty-7.jpg","images/rusty-8.jpg","images/rusty-9.jpg","images/rusty-10.jpg","images/rusty-11.jpg"], credit:"Photos: The Rusty Villa", sample:false}
   ],
-  participants: [["Ryan + wife",2],["Gayan + wife + kid",3],["Vidusha + wife",2],["Helanka + wife",2],["Shyani + 1",2],["Shehan",1],["Kavindu",1],["Vishwa",1],["Anuradha",1],["Sudasi",1],["Randula",1],["Teeshan",1],["Viduranga",1],["Dinuwara",1],["Chandeepa",1]],
+  participants: [["Ryan + wife",2],["Gayan + wife + kid",3],["Vidusha + wife",2],["Helanka + wife",2],["Shehan",1],["Kavindu",1],["Vishwa",1],["Anuradha",1],["Sudasi",1],["Randula",1],["Teeshan",1],["Viduranga",1],["Dinuwara",1],["Chandeepa",1]],
   backupPlans: [
     {project:"Project 1", backup:"", contact:"", status:"pending", notes:"Add handover notes — what needs attention while you're away."},
     {project:"Project 2", backup:"", contact:"", status:"pending", notes:""},
     {project:"Project 3", backup:"", contact:"", status:"pending", notes:""}
   ],
   notes: [
-    ["⏳","Still to arrange","Day 2 breakfast provider · Day 2 lunch option on the way · Saturday dinner (Mariners' or a provider with a big menu) · which tea factory · Day 2 and Day 3 times from the new stay · a second vehicle for 6 people (the Coaster takes 15)."],
+    ["⏳","Still to arrange","Day 2 breakfast provider · Day 2 lunch option on the way · Saturday dinner (Mariners' or a provider with a big menu) · which tea factory · Day 2 and Day 3 times from the new stay · a second vehicle for 4 people (the Coaster takes 15)."],
     ["🏡","Where we stay","The Rusty Villa in Kottagala, near Hatton, booked with a Rs. 50,000 advance. It is about an hour from Nuwara Eliya, so Horton Plains, Gregory Lake and shopping are further away than before."],
     ["🧥","Pack warm","December nights are about 10–15°C, cold, wet and misty. Bring jackets and rain gear."],
     ["🚫","No polythene","Polythene is not allowed inside Horton Plains. Bags are checked at the entrance."],
-    ["🚐","Transport","The Coaster takes 15, so 6 of the 21 need another vehicle (to arrange). Day 1 is 211 km on the Outer Circular Expressway (tolls). Confirm the full-trip quote with the operator."]
+    ["🚐","Transport","The Coaster takes 15, so 4 of the 19 need another vehicle (to arrange). Day 1 is 211 km on the Outer Circular Expressway (tolls). Confirm the full-trip quote with the operator."]
   ]
 };
 
@@ -978,7 +978,6 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
     {label:"Gayan", badge:"+2", paid:true, amount:5000},
     {label:"Vidusha", badge:"+1", paid:true, amount:25000},
     {label:"Helanka", badge:"+1", paid:true, amount:30000},
-    {label:"Shyani", badge:"+1", paid:false, amount:0},
     {label:"Shehan", badge:"", paid:true, amount:5000},
     {label:"Kavindu", badge:"", paid:false, amount:0},
     {label:"Vishwa", badge:"", paid:false, amount:0},
