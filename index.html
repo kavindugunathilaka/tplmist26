@@ -291,6 +291,7 @@ section{padding:72px 0 8px}
 .fund-track{height:10px;border-radius:10px;background:var(--s3);overflow:hidden;margin:14px 0 8px}
 .fund-track i{display:block;height:100%;width:0;background:var(--tea);border-radius:10px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .fund-note{font-size:.86rem;color:var(--muted)}
+.fp .amt{font-size:.74rem;font-weight:700;color:var(--tea);margin-left:4px}
 .fund-people{display:flex;flex-wrap:wrap;gap:8px}
 .fp{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:999px;padding:4px 12px 4px 4px;font-size:.84rem;font-weight:600}
 .fp .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:var(--s3);color:var(--soft)}
@@ -419,8 +420,8 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
         <div><small>Travellers</small><b>21</b></div>
         <div><small>Vehicle</small><b>Coaster</b></div>
         <div><small>Distance</small><b>211 km</b></div>
-        <div><small>Total</small><b id="heroTotal">Rs. 278,000</b></div>
-        <div><small>Per head</small><b id="heroPerHead">Rs. 15,333</b></div>
+        <div><small>Total</small><b id="heroTotal">Rs. 243,000</b></div>
+        <div><small>Per head</small><b id="heroPerHead">Rs. 13,000</b></div>
       </div>
       <div class="pass-stops"><small>Pickups</small><ol id="passStops"></ol></div>
       <div class="perf" aria-hidden="true"></div>
@@ -439,7 +440,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
     <div class="reason"><b>Build real trust</b><span>No call replaces a shared road trip</span></div>
     <div class="reason"><b>Break the silos</b><span>Six hours in a bus beats six months of stand-ups</span></div>
     <div class="reason"><b>Celebrate the year</b><span>Mark what we built together</span></div>
-    <div class="reason"><b id="reasonPerHead">Rs. 15,333 a head</b><span>Good value for three days away</span></div>
+    <div class="reason"><b id="reasonPerHead">Rs. 13,000 a head</b><span>Good value for three days away</span></div>
   </div>
 </div>
 
@@ -600,6 +601,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
 const TRIP = {
   start: "2026-12-11T06:30:00+05:30",
   people: 21,
+  paidOut: [["villa advance",50000],["bus advance",10000]], // paid from the collected cash
   busRiders: 15, // the Coaster seats 15; transport is split only between them
   contributionPerHead: 3125,
   stops: [
@@ -669,7 +671,7 @@ const TRIP = {
       {meal:"Lunch", what:"Stop on the way home", note:"Around 2:30 pm"}]}
   ],
   budget: [ // planned totals (Rs.) — accommodation is not part of this budget
-    {key:"transport", label:"Transport", basis:"Coaster hire, 3 days, split between the 15 on the bus", planned:110000, actual:null, color:"#123a2e"},
+    {key:"transport", label:"Transport", basis:"Coaster hire, 3 days, split between the 15 on the bus", planned:75000, actual:null, color:"#123a2e"},
     {key:"food",      label:"Food", basis:"Meals for 3 days, Rs. 4,500 a head", planned:94500, actual:null, color:"#2f6b4f"},
     {key:"bbq",       label:"BBQ night", basis:"Rs. 2,000 a head", planned:42000, actual:null, color:"#d9674e"},
     {key:"tickets",   label:"On-location", basis:"Entry tickets, sightseeing, Rs. 1,500 a head", planned:31500, actual:null, color:"#8fbf7a"}
@@ -971,22 +973,22 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
 (function(){
   const totalBudget = TRIP.budget.reduce((a,b)=>a+b.planned,0);
   // one entry per participant group; amount = what they paid; label = display name
-  const roster = [
-    {label:"Ryan",     badge:"+1", paid:false, amount:5000},
-    {label:"Gayan",    badge:"+2", paid:true,  amount:5000},
-    {label:"Vidusha",  badge:"+1", paid:true,  amount:5000},
-    {label:"Helanka",  badge:"+1", paid:false, amount:5000},
-    {label:"Shyani",   badge:"+1", paid:false, amount:5000},
-    {label:"Shehan",   badge:"",   paid:false, amount:5000},
-    {label:"Kavindu",  badge:"",   paid:false, amount:5000},
-    {label:"Vishwa",   badge:"",   paid:false, amount:5000},
-    {label:"Anuradha", badge:"",   paid:false, amount:5000},
-    {label:"Sudasi",   badge:"",   paid:false, amount:5000},
-    {label:"Randula",  badge:"",   paid:false, amount:5000},
-    {label:"Teeshan",  badge:"",   paid:true,  amount:5000},
-    {label:"Viduranga",badge:"",   paid:true,  amount:5000},
-    {label:"Dinuwara", badge:"",   paid:false, amount:5000},
-    {label:"Chandeepa",badge:"",   paid:false, amount:5000},
+  const roster = [ // amount = cash each person has paid in so far
+    {label:"Ryan", badge:"+1", paid:false, amount:0},
+    {label:"Gayan", badge:"+2", paid:true, amount:5000},
+    {label:"Vidusha", badge:"+1", paid:true, amount:25000},
+    {label:"Helanka", badge:"+1", paid:true, amount:30000},
+    {label:"Shyani", badge:"+1", paid:false, amount:0},
+    {label:"Shehan", badge:"", paid:true, amount:5000},
+    {label:"Kavindu", badge:"", paid:false, amount:0},
+    {label:"Vishwa", badge:"", paid:false, amount:0},
+    {label:"Anuradha", badge:"", paid:true, amount:15000},
+    {label:"Sudasi", badge:"", paid:false, amount:0},
+    {label:"Randula", badge:"", paid:false, amount:0},
+    {label:"Teeshan", badge:"", paid:true, amount:15000},
+    {label:"Viduranga", badge:"", paid:true, amount:15000},
+    {label:"Dinuwara", badge:"", paid:false, amount:0},
+    {label:"Chandeepa", badge:"", paid:true, amount:15000},
   ];
   const totalCollected = roster.filter(r=>r.paid).reduce((a,r)=>a+r.amount,0);
   TRIP.collected = totalCollected;
@@ -999,10 +1001,10 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
       <h3>Trip fund</h3>
       <div class="fund-num">${rs(totalCollected)} <span>of ${rs(totalBudget)}</span></div>
       <div class="fund-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Trip fund collected"><i id="cBar"></i></div>
-      <p class="fund-note">${pct}% collected. ${rs(remain)} still to go, with ${unpaid} ${unpaid===1?"person":"people"} yet to pay. Ryan's sponsorship closes the gap.</p>
+      <p class="fund-note">${pct}% collected. ${rs(remain)} still to go, with ${unpaid} ${unpaid===1?"person":"people"} yet to pay. Paid out so far: ${rs(TRIP.paidOut.reduce((a,p)=>a+p[1],0))} (${TRIP.paidOut.map(p=>p[0]+" "+rs(p[1])).join(", ")}), leaving <b>${rs(totalCollected-TRIP.paidOut.reduce((a,p)=>a+p[1],0))}</b> in hand. Ryan's sponsorship closes the gap.</p>
     </div>
     <div class="fund-people">
-      ${roster.map(r=>`<div class="fp ${r.paid?"paid":"unpaid"}" title="${r.label}: ${r.paid?"paid "+rs(r.amount):rs(r.amount)+" pending"}"><span class="av">${r.label[0]}</span>${r.label}${r.badge?` <em>${r.badge}</em>`:""}</div>`).join("")}
+      ${roster.map(r=>`<div class="fp ${r.paid?"paid":"unpaid"}" title="${r.label}: ${r.paid?"paid "+rs(r.amount):rs(r.amount)+" pending"}"><span class="av">${r.label[0]}</span>${r.label}${r.badge?` <em>${r.badge}</em>`:""}${r.paid?` <small class="amt">${(r.amount/1000).toLocaleString("en-LK")}k</small>`:""}</div>`).join("")}
     </div>`;
   new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){$("#cBar").style.width=pct+"%";o.disconnect()}},{threshold:.4}).observe(box);
 })();
