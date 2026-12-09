@@ -487,9 +487,9 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
       <div class="ride-body">
         <div class="kicker">Our bus</div>
         <h3>Toyota Coaster</h3>
-        <p>Toyota Coaster WP NC-3397, one minibus for all three days. 13 of us board at the Colombo pickups. Ryan and Gayan's families travel on their own; Chandeepa to confirm.</p>
+        <p>Toyota Coaster WP NC-3397, one minibus for all three days. 14 of us ride the bus. Ryan and Gayan's families travel on their own; Chandeepa to confirm.</p>
         <div class="facts">
-          <div><small>Seats</small><b>13 of 15 taken</b></div>
+          <div><small>Seats</small><b>14 of 15 taken</b></div>
           <div><small>Day 1 drive</small><b>~165 km</b></div>
           <div><small>Transport</small><b id="rideBudget">—</b></div>
         </div>
@@ -600,7 +600,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
   <div class="wrap">
     <div class="head">
       <h2>Who's coming</h2>
-      <p>Nineteen of us, staff and family. 13 ride the Coaster from the Colombo pickups; the rest travel on their own.</p>
+      <p>Nineteen of us, staff and family. 14 ride the Coaster; the rest travel on their own.</p>
     </div>
     <div class="people" id="people"></div>
     <div class="notes" id="notes"></div>
@@ -622,7 +622,7 @@ const TRIP = {
   start: "2026-12-11T06:30:00+05:30",
   people: 19,
   paidOut: [["villa advance",50000],["bus advance",10000]], // paid from the collected cash
-  busRiders: 15, // the Coaster seats 15; transport is split only between them
+  busRiders: 14, // people on the bus; transport is split only between them
   contributionPerHead: 35000, // what each person pays in
   stops: [
     {id:"kottawa",name:"Kottawa",       lat:6.8411, lng:79.9654, type:"pickup", day:1, time:"~6:00 am", desc:"Bus departs.", planned:null, spent:null, did:"", photos:[]},
@@ -680,7 +680,7 @@ const TRIP = {
   ],
   budget: [ // planned totals (Rs.)
     {key:"stay",      label:"Accommodation", basis:"The Rusty Villa (Hill Cool), all 4 villas + bungalow, B&B, 2 nights", planned:360000, actual:null, color:"#D8743E"},
-    {key:"transport", label:"Transport", basis:"Coaster hire, 3 days, split between the 15 on the bus", planned:75000, actual:null, color:"#123a2e"},
+    {key:"transport", label:"Transport", basis:"Coaster hire, 3 days, split between the 14 on the bus", planned:75000, actual:null, color:"#123a2e"},
     {key:"food",      label:"Food", basis:"Meals for 3 days, Rs. 4,500 a head", planned:85500, actual:null, color:"#2f6b4f"},
     {key:"bbq",       label:"BBQ night", basis:"Rs. 2,000 a head", planned:38000, actual:null, color:"#d9674e"},
     {key:"chef",      label:"BBQ chef", basis:"Villa chef for the Friday BBQ", planned:15000, actual:null, color:"#C9A3E8"},
@@ -706,7 +706,7 @@ const TRIP = {
     ["🏡","Where we stay","The Rusty Villa in Kottagala, near Hatton, booked with a Rs. 50,000 advance. Arrive 1 pm Friday, check out 12 pm Sunday. All meals from Friday lunch to Sunday breakfast are at the villa."],
     ["🧥","Pack warm","December nights are about 10–15°C, cold, wet and misty. Bring jackets and rain gear."],
     ["🚫","No polythene","Polythene is not allowed inside Horton Plains. Bags are checked at the entrance."],
-    ["🚐","Transport","Coaster WP NC-3397 takes 15: 13 board at Piliyandala, Mount Lavinia, Maharagama and Homagama; Ryan and Gayan's families travel on their own; Chandeepa to confirm. Day 1 is about 165 km: Colombo pickups, then Homagama, Avissawella, Karawanella and Hatton."]
+    ["🚐","Transport","Coaster WP NC-3397 takes 15: 14 of us ride it, boarding at Piliyandala, Mount Lavinia, Maharagama and Homagama; Ryan and Gayan's families travel on their own; Chandeepa to confirm. Day 1 is about 165 km: Colombo pickups, then Homagama, Avissawella, Karawanella and Hatton."]
   ]
 };
 
@@ -902,7 +902,7 @@ function renderBudget(){
   const hT=$("#heroTotal"), hP=$("#heroPerHead");
   if(hT) animateNum(hT,target); if(hP) animateNum(hP,cph);
   const rP=$("#reasonPerHead"); if(rP) rP.textContent=rs(cph)+" a head";
-  $("#bars").innerHTML = rows.map(r=>`<div class="bar-row"><div class="lbl"><span>${r.label}</span><span>${rs(r.planned)} <small>(${rs(share(r))} each${r.key==="transport"?", 15 on the bus":""})</small></span></div>
+  $("#bars").innerHTML = rows.map(r=>`<div class="bar-row"><div class="lbl"><span>${r.label}</span><span>${rs(r.planned)} <small>(${rs(share(r))} each${r.key==="transport"?", "+TRIP.busRiders+" on the bus":""})</small></span></div>
     <div class="bar"><i style="background:${r.color}" data-w="${r.planned/max*100}"></i>${r.actual!=null?`<i class="actual" data-w="${r.actual/max*100}"></i>`:""}</div>
     <small>${r.basis}</small></div>`).join("");
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%")));
