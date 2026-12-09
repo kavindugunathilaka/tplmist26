@@ -624,6 +624,7 @@ const TRIP = {
   paidOut: [["villa advance",50000],["bus advance",10000]], // paid from the collected cash
   busRiders: 14, // people on the bus; transport is split only between them
   contributionPerHead: 35000, // what each person pays in
+  nonPaying: 2, // Ryan and his wife
   stops: [
     {id:"kottawa",name:"Kottawa",       lat:6.8411, lng:79.9654, type:"pickup", day:1, time:"~6:00 am", desc:"Bus departs.", planned:null, spent:null, did:"", photos:[]},
     {id:"pili",   name:"Piliyandala",   lat:6.8018, lng:79.9227, type:"pickup", day:1, time:"~6:20 am", desc:"Pickup at Piliyandala junction: Viduranga.", planned:null, spent:null, did:"", photos:[]},
@@ -895,10 +896,10 @@ function renderBudget(){
   const d=$("#donut"); if(!d.children.length){d.innerHTML=`<circle cx="110" cy="110" r="85" stroke="#233739"/>`+rows.map(()=>`<circle cx="110" cy="110" r="85" stroke-dasharray="0 ${C}"/>`).join("")}
   [...d.children].slice(1).forEach((c,i)=>{const len=rows[i].planned/est*C;c.style.stroke=rows[i].color;
     c.style.strokeDasharray=`${Math.max(len-3,0)} ${C}`;c.style.strokeDashoffset=-off;off+=len});
-  const cph=TRIP.contributionPerHead, target=cph*TRIP.people;
+  const cph=TRIP.contributionPerHead, payers=TRIP.people-(TRIP.nonPaying||0), target=cph*payers;
   animateNum($("#perHead"),cph);
-  $("#totalLbl").innerHTML="each pays<br>"+rs(target)+" from "+TRIP.people;
-  const eL=$("#estLine"); if(eL) eL.innerHTML="Estimated cost is <b>"+rs(perHead)+"</b> a head on the bus and <b>"+rs(perHeadOff)+"</b> if not ("+rs(est)+" in total). Everyone pays "+rs(cph)+", which leaves about <b>"+rs(target-est)+"</b> for extras.";
+  $("#totalLbl").innerHTML="each pays<br>"+rs(target)+" from "+payers;
+  const eL=$("#estLine"); if(eL) eL.innerHTML="Estimated cost is <b>"+rs(perHead)+"</b> a head on the bus and <b>"+rs(perHeadOff)+"</b> if not ("+rs(est)+" in total). "+(target>=est?"Everyone pays "+rs(cph)+" (Ryan and his wife do not pay), which leaves about <b>"+rs(target-est)+"</b> for extras.":"At "+rs(cph)+" each from "+payers+" people (Ryan and his wife do not pay) we are <b style='color:var(--rose)'>"+rs(est-target)+" short</b> of the estimate.");
   const hT=$("#heroTotal"), hP=$("#heroPerHead");
   if(hT) animateNum(hT,target); if(hP) animateNum(hP,cph);
   const rP=$("#reasonPerHead"); if(rP) rP.textContent=rs(cph)+" a head";
@@ -983,10 +984,10 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
 
 /* ===================== trip fund ===================== */
 (function(){
-  const totalBudget = TRIP.contributionPerHead*TRIP.people; // everyone pays the same amount
+  const totalBudget = TRIP.contributionPerHead*(TRIP.people-(TRIP.nonPaying||0)); // Ryan and his wife excluded
   // one entry per participant group; amount = what they paid; label = display name
   const roster = [ // amount = cash each person has paid in so far (as of 9 Dec)
-    {label:"Ryan", badge:"+1", paid:false, amount:0},
+    {label:"Ryan", badge:"+1", paid:false, amount:0, exempt:true}, // Ryan and his wife do not pay
     {label:"Gayan", badge:"+2", paid:true, amount:20000},
     {label:"Vidusha", badge:"+1", paid:true, amount:25000},
     {label:"Helanka", badge:"+1", paid:true, amount:15000},
@@ -1005,7 +1006,7 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
   TRIP.collected = totalCollected;
   const pct = Math.round(totalCollected/totalBudget*100);
   const remain = totalBudget - totalCollected;
-  const unpaid = roster.filter(r=>!r.paid).length;
+  const unpaid = roster.filter(r=>!r.paid&&!r.exempt).length;
   const box = $("#collectBox"); if(!box) return;
   box.innerHTML = `
     <div>
@@ -1015,7 +1016,7 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
       <p class="fund-note">${pct}% collected. ${rs(remain)} still to go, with ${unpaid} ${unpaid===1?"person":"people"} yet to pay. Paid out so far: ${rs(TRIP.paidOut.reduce((a,p)=>a+p[1],0))} (${TRIP.paidOut.map(p=>p[0]+" "+rs(p[1])).join(", ")}), leaving <b>${rs(totalCollected-TRIP.paidOut.reduce((a,p)=>a+p[1],0))}</b> in hand. Everyone pays ${rs(TRIP.contributionPerHead)}.</p>
     </div>
     <div class="fund-people">
-      ${roster.map(r=>`<div class="fp ${r.paid?"paid":"unpaid"}" title="${r.label}: ${r.paid?"paid "+rs(r.amount):rs(r.amount)+" pending"}"><span class="av">${r.label[0]}</span>${r.label}${r.badge?` <em>${r.badge}</em>`:""}${r.paid?` <small class="amt">${(r.amount/1000).toLocaleString("en-LK")}k</small>`:""}</div>`).join("")}
+      ${roster.map(r=>`<div class="fp ${r.paid?"paid":"unpaid"}${r.exempt?" exempt":""}" title="${r.label}: ${r.paid?"paid "+rs(r.amount):rs(r.amount)+" pending"}"><span class="av">${r.label[0]}</span>${r.label}${r.badge?` <em>${r.badge}</em>`:""}${r.paid?` <small class="amt">${(r.amount/1000).toLocaleString("en-LK")}k</small>`:r.exempt?` <small class="amt" style="color:var(--muted)">not paying</small>`:""}</div>`).join("")}
     </div>`;
   new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){$("#cBar").style.width=pct+"%";o.disconnect()}},{threshold:.4}).observe(box);
 })();
