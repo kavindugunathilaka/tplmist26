@@ -999,8 +999,7 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
     {label:"Teeshan", badge:"", paid:true, amount:15000},
     {label:"Viduranga", badge:"", paid:false, amount:0},
     {label:"Dinuwara", badge:"", paid:false, amount:0},
-    {label:"Chandeepa", badge:"", paid:false, amount:0},
-    {label:"Rivindu", badge:"", paid:true, amount:15000},
+    {label:"Chandeepa", badge:"", paid:true, amount:15000},
   ];
   const totalCollected = roster.filter(r=>r.paid).reduce((a,r)=>a+r.amount,0);
   TRIP.collected = totalCollected;
