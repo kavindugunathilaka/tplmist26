@@ -292,6 +292,7 @@ section{padding:72px 0 8px}
 .fund-track i{display:block;height:100%;width:0;background:var(--tea);border-radius:10px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .fund-note{font-size:.86rem;color:var(--muted)}
 .person .pu{color:var(--tea);font-weight:600}
+.est-line{font-size:.9rem;color:var(--soft);margin-bottom:8px}.est-line b{color:var(--gold)}
 .bookings{margin-top:20px}
 .bookings h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--gold);font-size:1.4rem;margin-bottom:12px}
 .bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -433,8 +434,8 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
         <div><small>Travellers</small><b>19</b></div>
         <div><small>Vehicle</small><b>Coaster</b></div>
         <div><small>Distance</small><b>~165 km</b></div>
-        <div><small>Total</small><b id="heroTotal">Rs. 602,000</b></div>
-        <div><small>Per head</small><b id="heroPerHead">Rs. 32,737</b></div>
+        <div><small>Total</small><b id="heroTotal">Rs. 665,000</b></div>
+        <div><small>Per head</small><b id="heroPerHead">Rs. 35,000</b></div>
       </div>
       <div class="pass-stops"><small>Pickups</small><ol id="passStops"></ol></div>
       <div class="perf" aria-hidden="true"></div>
@@ -453,7 +454,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
     <div class="reason"><b>Build real trust</b><span>No call replaces a shared road trip</span></div>
     <div class="reason"><b>Break the silos</b><span>Six hours in a bus beats six months of stand-ups</span></div>
     <div class="reason"><b>Celebrate the year</b><span>Mark what we built together</span></div>
-    <div class="reason"><b id="reasonPerHead">Rs. 32,737 a head</b><span>Good value for three days away</span></div>
+    <div class="reason"><b id="reasonPerHead">Rs. 35,000 a head</b><span>Good value for three days away</span></div>
   </div>
 </div>
 
@@ -549,6 +550,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
           <svg viewBox="0 0 220 220" id="donut" aria-hidden="true"></svg>
           <div class="donut-center"><div><small>Per head</small><b id="perHead">—</b><small id="totalLbl"></small></div></div>
         </div>
+        <p class="est-line" id="estLine"></p>
         <p class="not-in">Not in the budget: highway tolls and parking for the bus, the driver's meals and room, and liquor (about <b>Rs. 45,000</b>, not planned yet).</p>
       </div>
       <div class="bars-card panel">
@@ -621,7 +623,7 @@ const TRIP = {
   people: 19,
   paidOut: [["villa advance",50000],["bus advance",10000]], // paid from the collected cash
   busRiders: 15, // the Coaster seats 15; transport is split only between them
-  contributionPerHead: 3125,
+  contributionPerHead: 35000, // what each person pays in
   stops: [
     {id:"kottawa",name:"Kottawa",       lat:6.8411, lng:79.9654, type:"pickup", day:1, time:"~6:00 am", desc:"Bus departs.", planned:null, spent:null, did:"", photos:[]},
     {id:"pili",   name:"Piliyandala",   lat:6.8018, lng:79.9227, type:"pickup", day:1, time:"~6:20 am", desc:"Pickup at Piliyandala junction: Viduranga.", planned:null, spent:null, did:"", photos:[]},
@@ -893,11 +895,13 @@ function renderBudget(){
   const d=$("#donut"); if(!d.children.length){d.innerHTML=`<circle cx="110" cy="110" r="85" stroke="#233739"/>`+rows.map(()=>`<circle cx="110" cy="110" r="85" stroke-dasharray="0 ${C}"/>`).join("")}
   [...d.children].slice(1).forEach((c,i)=>{const len=rows[i].planned/est*C;c.style.stroke=rows[i].color;
     c.style.strokeDasharray=`${Math.max(len-3,0)} ${C}`;c.style.strokeDashoffset=-off;off+=len});
-  animateNum($("#perHead"),perHead);
-  $("#totalLbl").innerHTML="on the bus · "+rs(perHeadOff)+" if not<br>"+rs(est)+" total";
+  const cph=TRIP.contributionPerHead, target=cph*TRIP.people;
+  animateNum($("#perHead"),cph);
+  $("#totalLbl").innerHTML="each pays<br>"+rs(target)+" from "+TRIP.people;
+  const eL=$("#estLine"); if(eL) eL.innerHTML="Estimated cost is <b>"+rs(perHead)+"</b> a head on the bus and <b>"+rs(perHeadOff)+"</b> if not ("+rs(est)+" in total). Everyone pays "+rs(cph)+", which leaves about <b>"+rs(target-est)+"</b> for extras.";
   const hT=$("#heroTotal"), hP=$("#heroPerHead");
-  if(hT) animateNum(hT,est); if(hP) animateNum(hP,perHead);
-  const rP=$("#reasonPerHead"); if(rP) rP.textContent=rs(perHead)+" a head";
+  if(hT) animateNum(hT,target); if(hP) animateNum(hP,cph);
+  const rP=$("#reasonPerHead"); if(rP) rP.textContent=rs(cph)+" a head";
   $("#bars").innerHTML = rows.map(r=>`<div class="bar-row"><div class="lbl"><span>${r.label}</span><span>${rs(r.planned)} <small>(${rs(share(r))} each${r.key==="transport"?", 15 on the bus":""})</small></span></div>
     <div class="bar"><i style="background:${r.color}" data-w="${r.planned/max*100}"></i>${r.actual!=null?`<i class="actual" data-w="${r.actual/max*100}"></i>`:""}</div>
     <small>${r.basis}</small></div>`).join("");
@@ -979,7 +983,7 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
 
 /* ===================== trip fund ===================== */
 (function(){
-  const totalBudget = TRIP.budget.reduce((a,b)=>a+b.planned,0);
+  const totalBudget = TRIP.contributionPerHead*TRIP.people; // everyone pays the same amount
   // one entry per participant group; amount = what they paid; label = display name
   const roster = [ // amount = cash each person has paid in so far
     {label:"Ryan", badge:"+1", paid:false, amount:0},
@@ -1008,7 +1012,7 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
       <h3>Trip fund</h3>
       <div class="fund-num">${rs(totalCollected)} <span>of ${rs(totalBudget)}</span></div>
       <div class="fund-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Trip fund collected"><i id="cBar"></i></div>
-      <p class="fund-note">${pct}% collected. ${rs(remain)} still to go, with ${unpaid} ${unpaid===1?"person":"people"} yet to pay. Paid out so far: ${rs(TRIP.paidOut.reduce((a,p)=>a+p[1],0))} (${TRIP.paidOut.map(p=>p[0]+" "+rs(p[1])).join(", ")}), leaving <b>${rs(totalCollected-TRIP.paidOut.reduce((a,p)=>a+p[1],0))}</b> in hand. Ryan's sponsorship closes the gap.</p>
+      <p class="fund-note">${pct}% collected. ${rs(remain)} still to go, with ${unpaid} ${unpaid===1?"person":"people"} yet to pay. Paid out so far: ${rs(TRIP.paidOut.reduce((a,p)=>a+p[1],0))} (${TRIP.paidOut.map(p=>p[0]+" "+rs(p[1])).join(", ")}), leaving <b>${rs(totalCollected-TRIP.paidOut.reduce((a,p)=>a+p[1],0))}</b> in hand. Everyone pays ${rs(TRIP.contributionPerHead)}.</p>
     </div>
     <div class="fund-people">
       ${roster.map(r=>`<div class="fp ${r.paid?"paid":"unpaid"}" title="${r.label}: ${r.paid?"paid "+rs(r.amount):rs(r.amount)+" pending"}"><span class="av">${r.label[0]}</span>${r.label}${r.badge?` <em>${r.badge}</em>`:""}${r.paid?` <small class="amt">${(r.amount/1000).toLocaleString("en-LK")}k</small>`:""}</div>`).join("")}
