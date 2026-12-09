@@ -291,6 +291,7 @@ section{padding:72px 0 8px}
 .fund-track{height:10px;border-radius:10px;background:var(--s3);overflow:hidden;margin:14px 0 8px}
 .fund-track i{display:block;height:100%;width:0;background:var(--tea);border-radius:10px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .fund-note{font-size:.86rem;color:var(--muted)}
+.person .pu{color:var(--tea);font-weight:600}
 .fp .amt{font-size:.74rem;font-weight:700;color:var(--tea);margin-left:4px}
 .fund-people{display:flex;flex-wrap:wrap;gap:8px}
 .fp{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:999px;padding:4px 12px 4px 4px;font-size:.84rem;font-weight:600}
@@ -473,9 +474,9 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
       <div class="ride-body">
         <div class="kicker">Our bus</div>
         <h3>Toyota Coaster</h3>
-        <p>One minibus for all three days, with room for everyone, the bags and the BBQ supplies, from the first pickup to the last drop-off.</p>
+        <p>Toyota Coaster WP NC-3397, one minibus for all three days. 13 of us board at the Colombo pickups. Ryan and Gayan's families travel on their own; Chandeepa to confirm.</p>
         <div class="facts">
-          <div><small>Seats</small><b style="color:var(--rose)">15 of 19</b></div>
+          <div><small>Seats</small><b>13 of 15 taken</b></div>
           <div><small>Day 1 drive</small><b>~165 km</b></div>
           <div><small>Transport</small><b id="rideBudget">—</b></div>
         </div>
@@ -580,7 +581,7 @@ section+section::before{content:"";position:absolute;left:50%;top:18px;transform
   <div class="wrap">
     <div class="head">
       <h2>Who's coming</h2>
-      <p>Nineteen of us, staff and family. The Coaster takes 15, so 4 need another ride.</p>
+      <p>Nineteen of us, staff and family. 13 ride the Coaster from the Colombo pickups; the rest travel on their own.</p>
     </div>
     <div class="people" id="people"></div>
     <div class="notes" id="notes"></div>
@@ -605,11 +606,11 @@ const TRIP = {
   busRiders: 15, // the Coaster seats 15; transport is split only between them
   contributionPerHead: 3125,
   stops: [
-    {id:"kottawa",name:"Kottawa",       lat:6.8411, lng:79.9654, type:"pickup", day:1, time:"~6:00 am", desc:"Departure and first pickup.", planned:null, spent:null, did:"", photos:[]},
-    {id:"pili",   name:"Piliyandala",   lat:6.8018, lng:79.9227, type:"pickup", day:1, time:"~6:20 am", desc:"Pickup at Piliyandala junction.", planned:null, spent:null, did:"", photos:[]},
-    {id:"mtlav",  name:"Mount Lavinia", lat:6.8306, lng:79.8678, type:"pickup", day:1, time:"~6:45 am", desc:"Pickup at Mount Lavinia junction.", planned:null, spent:null, did:"", photos:[]},
-    {id:"maha",   name:"Maharagama",    lat:6.8447, lng:79.9342, type:"pickup", day:1, time:"~7:20 am", desc:"Back to Maharagama for the next pickup.", planned:null, spent:null, did:"", photos:[]},
-    {id:"homa",   name:"Homagama",      lat:6.8442, lng:80.0024, type:"pickup", day:1, time:"~7:40 am", desc:"Pickup at Homagama, then onto the Avissawella road.", planned:null, spent:null, did:"", photos:[]},
+    {id:"kottawa",name:"Kottawa",       lat:6.8411, lng:79.9654, type:"pickup", day:1, time:"~6:00 am", desc:"Bus departs.", planned:null, spent:null, did:"", photos:[]},
+    {id:"pili",   name:"Piliyandala",   lat:6.8018, lng:79.9227, type:"pickup", day:1, time:"~6:20 am", desc:"Pickup at Piliyandala junction: Viduranga.", planned:null, spent:null, did:"", photos:[]},
+    {id:"mtlav",  name:"Mount Lavinia", lat:6.8306, lng:79.8678, type:"pickup", day:1, time:"~6:45 am", desc:"Pickup at Mount Lavinia junction: Helanka and wife, Vidusha and wife, Anuradha, Sudasi.", planned:null, spent:null, did:"", photos:[]},
+    {id:"maha",   name:"Maharagama",    lat:6.8447, lng:79.9342, type:"pickup", day:1, time:"~7:20 am", desc:"Back to Maharagama: Teeshan, Kavindu, Vishwa, Shehan, Dinuwara.", planned:null, spent:null, did:"", photos:[]},
+    {id:"homa",   name:"Homagama",      lat:6.8442, lng:80.0024, type:"pickup", day:1, time:"~7:40 am", desc:"Pickup at Homagama: Randula. Then onto the Avissawella road.", planned:null, spent:null, did:"", photos:[]},
     {id:"avi",    name:"Avissawella",   lat:6.9533, lng:80.2100, type:"pickup", day:1, time:"~8:45 am", desc:"Through Avissawella. Breakfast on the bus: P&S cheese sandwiches, egg cutlets and Milo.", planned:null, spent:null, did:"", photos:[]},
     {id:"karaw",  name:"Karawanella",   lat:7.0236, lng:80.2614, type:"pickup", day:1, time:"~9:15 am", desc:"Through Karawanella on the Hatton road.", planned:null, spent:null, did:"", photos:[]},
     {id:"hatton", name:"Hatton",        lat:6.8916, lng:80.5955, type:"pickup", day:1, time:"~12:15 pm",desc:"Through Hatton town, the villa is a short drive on.", planned:null, spent:null, did:"", photos:[]},
@@ -622,11 +623,11 @@ const TRIP = {
   ],
   days: [
     {label:"Day 1", date:"Fri 11 Dec", items:[
-      ["~6:00 am","Departure","Kottawa pickup","kottawa"],
-      ["~6:20 am","Piliyandala pickup","","pili"],
-      ["~6:45 am","Mount Lavinia pickup","","mtlav"],
-      ["~7:20 am","Maharagama pickup","Back through Maharagama","maha"],
-      ["~7:40 am","Homagama pickup","Then the Avissawella road","homa"],
+      ["~6:00 am","Departure","Bus leaves Kottawa","kottawa"],
+      ["~6:20 am","Piliyandala pickup","Viduranga","pili"],
+      ["~6:45 am","Mount Lavinia pickup","Helanka + wife, Vidusha + wife, Anuradha, Sudasi","mtlav"],
+      ["~7:20 am","Maharagama pickup","Teeshan, Kavindu, Vishwa, Shehan, Dinuwara","maha"],
+      ["~7:40 am","Homagama pickup","Randula · then the Avissawella road","homa"],
       ["~8:45 am","Avissawella","Breakfast on the bus: P&S cheese sandwiches, egg cutlets and Milo","avi"],
       ["~9:15 am","Karawanella","On to Hatton","karaw"],
       ["~12:15 pm","Hatton","","hatton"],
@@ -673,18 +674,18 @@ const TRIP = {
      url:"https://www.facebook.com/p/The-Rusty-Villa-100063805055793/", contact:"071 051 6667",
      photos:["images/rusty-1.jpg","images/rusty-2.jpg","images/rusty-3.jpg","images/rusty-4.jpg","images/rusty-5.jpg","images/rusty-6.jpg","images/rusty-7.jpg","images/rusty-8.jpg","images/rusty-9.jpg","images/rusty-10.jpg","images/rusty-11.jpg"], credit:"Photos: The Rusty Villa", sample:false}
   ],
-  participants: [["Ryan + wife",2],["Gayan + wife + kid",3],["Vidusha + wife",2],["Helanka + wife",2],["Shehan",1],["Kavindu",1],["Vishwa",1],["Anuradha",1],["Sudasi",1],["Randula",1],["Teeshan",1],["Viduranga",1],["Dinuwara",1],["Chandeepa",1]],
+  participants: [["Viduranga",1,"Piliyandala"],["Helanka + wife",2,"Mount Lavinia"],["Vidusha + wife",2,"Mount Lavinia"],["Anuradha",1,"Mount Lavinia"],["Sudasi",1,"Mount Lavinia"],["Teeshan",1,"Maharagama"],["Kavindu",1,"Maharagama"],["Vishwa",1,"Maharagama"],["Shehan",1,"Maharagama"],["Dinuwara",1,"Maharagama"],["Randula",1,"Homagama"],["Ryan + wife",2,"Own transport"],["Gayan + wife + kid",3,"Own transport"],["Chandeepa",1,"⏳ To confirm"]],
   backupPlans: [
     {project:"Project 1", backup:"", contact:"", status:"pending", notes:"Add handover notes — what needs attention while you're away."},
     {project:"Project 2", backup:"", contact:"", status:"pending", notes:""},
     {project:"Project 3", backup:"", contact:"", status:"pending", notes:""}
   ],
   notes: [
-    ["⏳","Still to arrange","Horton Plains timing around the villa meals · Saturday dinner bites · Sunday lunch on the way home · exact pickup times · a second vehicle for 4 people (the Coaster takes 15)."],
+    ["⏳","Still to arrange","Horton Plains timing around the villa meals · Saturday dinner bites · Sunday lunch on the way home · exact pickup times · how Chandeepa is travelling."],
     ["🏡","Where we stay","The Rusty Villa in Kottagala, near Hatton, booked with a Rs. 50,000 advance. Arrive 1 pm Friday, check out 12 pm Sunday. All meals from Friday lunch to Sunday breakfast are at the villa."],
     ["🧥","Pack warm","December nights are about 10–15°C, cold, wet and misty. Bring jackets and rain gear."],
     ["🚫","No polythene","Polythene is not allowed inside Horton Plains. Bags are checked at the entrance."],
-    ["🚐","Transport","The Coaster takes 15, so 4 of the 19 need another vehicle (to arrange). Day 1 is about 165 km: Colombo pickups, then Homagama, Avissawella, Karawanella and Hatton."]
+    ["🚐","Transport","Coaster WP NC-3397 takes 15: 13 board at Piliyandala, Mount Lavinia, Maharagama and Homagama; Ryan and Gayan's families travel on their own; Chandeepa to confirm. Day 1 is about 165 km: Colombo pickups, then Homagama, Avissawella, Karawanella and Hatton."]
   ]
 };
 
@@ -945,7 +946,7 @@ $("#hotels").innerHTML = TRIP.stays.map(s=>`
   </figure>`;
 (function(){
   const box=$("#ourRide .ride-media"); if(!box) return;
-  box.innerHTML=slider({id:"bus",name:"Our Toyota Coaster",photos:["images/bus/bus-1.jpg","images/bus/bus-2.jpg","images/bus/bus-3.jpg","images/bus/bus-4.jpg"],credit:""});
+  box.innerHTML=slider({id:"bus",name:"Our Toyota Coaster",photos:["images/bus/bus-5.jpg","images/bus/bus-6.jpg","images/bus/bus-7.jpg","images/bus/bus-1.jpg","images/bus/bus-2.jpg","images/bus/bus-3.jpg","images/bus/bus-4.jpg"],credit:""});
   const t=TRIP.budget.find(b=>b.key==="transport"); if(t) $("#rideBudget").innerHTML=rs(t.planned)+`<small style="display:block;font-weight:500;color:var(--muted)">${rs(t.planned/TRIP.busRiders)} each, ${TRIP.busRiders} riders</small>`;
 })();
 document.querySelectorAll(".slider").forEach(initSlider);
@@ -997,7 +998,7 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
 })();
 
 /* ===================== crew + notes ===================== */
-$("#people").innerHTML = TRIP.participants.map(([n,c])=>`<div class="person"><span class="avatar">${n[0]}</span>${n}${c>1?` <small>${c} people</small>`:""}</div>`).join("");
+$("#people").innerHTML = TRIP.participants.map(([n,c,pu])=>`<div class="person"><span class="avatar">${n[0]}</span>${n}${c>1?` <small>${c} people</small>`:""}${pu?` <small class="pu">${pu}</small>`:""}</div>`).join("");
 {const PL=[["images/food/platter-1.jpg","Big fruit platter with a cream dip"],["images/food/platter-2.jpg","Fruit board with dips"],["images/food/platter-3.jpg","Sliced fruit trays"],["images/food/platter-4.jpg","Snack board: chips, pretzels, dips and nuts"],["images/food/platter-5.jpg","Popcorn, chips and pretzels"]];
   const g=$("#plGrid"); g.innerHTML=PL.map(([src,cap])=>`<button type="button" data-src="${src}" data-cap="${cap}"><img src="${src}" alt="${cap}" loading="lazy" decoding="async"><span>${cap}</span></button>`).join("");
   g.onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#lbImg").src=b.dataset.src;$("#lbImg").alt=b.dataset.cap;$("#lbCap").textContent=b.dataset.cap;$("#lb").classList.add("open")};}
