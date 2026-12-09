@@ -985,11 +985,11 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
 (function(){
   const totalBudget = TRIP.contributionPerHead*TRIP.people; // everyone pays the same amount
   // one entry per participant group; amount = what they paid; label = display name
-  const roster = [ // amount = cash each person has paid in so far
+  const roster = [ // amount = cash each person has paid in so far (as of 9 Dec)
     {label:"Ryan", badge:"+1", paid:false, amount:0},
-    {label:"Gayan", badge:"+2", paid:true, amount:5000},
+    {label:"Gayan", badge:"+2", paid:true, amount:20000},
     {label:"Vidusha", badge:"+1", paid:true, amount:25000},
-    {label:"Helanka", badge:"+1", paid:true, amount:30000},
+    {label:"Helanka", badge:"+1", paid:true, amount:15000},
     {label:"Shehan", badge:"", paid:true, amount:5000},
     {label:"Kavindu", badge:"", paid:false, amount:0},
     {label:"Vishwa", badge:"", paid:false, amount:0},
@@ -997,9 +997,10 @@ const lb=$("#lb"); lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
     {label:"Sudasi", badge:"", paid:false, amount:0},
     {label:"Randula", badge:"", paid:false, amount:0},
     {label:"Teeshan", badge:"", paid:true, amount:15000},
-    {label:"Viduranga", badge:"", paid:true, amount:15000},
+    {label:"Viduranga", badge:"", paid:false, amount:0},
     {label:"Dinuwara", badge:"", paid:false, amount:0},
-    {label:"Chandeepa", badge:"", paid:true, amount:15000},
+    {label:"Chandeepa", badge:"", paid:false, amount:0},
+    {label:"Rivindu", badge:"", paid:true, amount:15000},
   ];
   const totalCollected = roster.filter(r=>r.paid).reduce((a,r)=>a+r.amount,0);
   TRIP.collected = totalCollected;
